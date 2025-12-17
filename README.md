@@ -2,6 +2,11 @@
 
 This repository contains scripts and configurations for installing and running 1C:Enterprise on Ubuntu 24.04 LTS.
 
+## 🚀 Quick Links
+
+- **[CONNECTION_GUIDE.md](CONNECTION_GUIDE.md)** - Как подключиться к базе 1С с вашего компьютера / How to connect to 1C database from your computer
+- **[QUICKSTART.md](QUICKSTART.md)** - Быстрый старт / Quick start guide
+
 ## Overview
 
 1C:Enterprise is a platform for business applications development. This setup includes:
@@ -202,6 +207,51 @@ docker images | grep 1c-enterprise
 4. **Regular updates:**
    - Keep 1C:Enterprise updated
    - Update system packages regularly
+
+## Remote Connection / Удалённое подключение
+
+### Quick Setup / Быстрая настройка
+
+For detailed instructions on connecting to your 1C database from a remote computer, see **[CONNECTION_GUIDE.md](CONNECTION_GUIDE.md)**.
+
+Для подробных инструкций по подключению к базе 1С с удалённого компьютера см. **[CONNECTION_GUIDE.md](CONNECTION_GUIDE.md)**.
+
+### Automated Setup Script / Автоматическая настройка
+
+Use the automated setup script to quickly configure the server:
+
+```bash
+sudo ./scripts/setup-server.sh
+```
+
+This script will:
+- Install Docker if needed
+- Build 1C:Enterprise image
+- Start all services
+- Configure firewall
+- Display connection information
+
+### Check Connection / Проверка подключения
+
+To verify that your server is ready for remote connections:
+
+```bash
+./scripts/check-connection.sh
+```
+
+### Connection Methods / Способы подключения
+
+1. **Thick Client (Толстый клиент)**
+   - Server: `YOUR_SERVER_IP:1540`
+   - Ref: `your_infobase_name`
+
+2. **Web Client (Веб-клиент)**
+   - URL: `http://YOUR_SERVER_IP/your_infobase_name`
+
+3. **Connection String (Строка подключения)**
+   ```
+   Srvr="YOUR_SERVER_IP:1540";Ref="your_infobase_name"
+   ```
 
 ## Additional Resources
 
