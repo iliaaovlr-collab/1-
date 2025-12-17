@@ -1,0 +1,36 @@
+# 1C Enterprise installation files
+*.deb
+packages/*.deb
+/opt/
+
+# 1C databases and data
+bases/*
+!bases/.gitkeep
+
+# Docker volumes
+postgres_data/
+1c_data/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+tmp/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Configuration files with sensitive data
+config/secrets.env
+*.key
+*.pem

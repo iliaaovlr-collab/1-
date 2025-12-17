@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # PostgreSQL database for 1C:Enterprise
+  postgres:
+    image: postgres:14
+    container_name: 1c-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - 1c-network
+    restart: unless-stopped
+
+  # 1C:Enterprise Server
+  # Note: You need to build or pull the official 1C:Enterprise image
+  # This is a placeholder - replace with actual 1C image
+  1c-server:
+    image: 1c-enterprise:latest
+    container_name: 1c-enterprise-server
+    depends_on:
+      - postgres
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "1540:1540"  # 1C:Enterprise server port
+      - "1541:1541"  # 1C:Enterprise agent port
+      - "1560-1591:1560-1591"  # Additional ports for connections
+    volumes:
+      - 1c_data:/opt/1cv8
+      - ./config:/etc/1cv8
+      - ./bases:/var/1cv8
+    networks:
+      - 1c-network
+    restart: unless-stopped
+    # Uncomment if you're building from Dockerfile
+    # build:
+    #   context: ./docker
+    #   dockerfile: Dockerfile
+
+  # Apache web server for 1C web client (optional)
+  web:
+    image: httpd:2.4
+    container_name: 1c-web
+    depends_on:
+      - 1c-server
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./web:/usr/local/apache2/htdocs
+      - ./config/apache:/usr/local/apache2/conf/extra
+    networks:
+      - 1c-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+  1c_data:
+    driver: local
+
+networks:
+  1c-network:
+    driver: bridge
