@@ -139,32 +139,107 @@ http://localhost/mybase
 
 ## Troubleshooting
 
-### Issue: Server won't start
+This repository includes comprehensive troubleshooting tools to help diagnose and resolve connection issues.
+
+### Diagnostic Tools
+
+#### Quick Health Check
+Check the overall health of your 1C:Enterprise server:
+```bash
+./scripts/health-check.sh
+```
+
+#### Network Validation
+Validate network connectivity and configuration:
+```bash
+./scripts/validate-network.sh [server_host] [server_port]
+
+# Examples:
+./scripts/validate-network.sh localhost 1540
+./scripts/validate-network.sh 192.168.1.100 1540
+```
+
+#### Connection Diagnostics
+Diagnose connection problems with detailed analysis:
+```bash
+./scripts/diagnose-connection.sh [server_host] [server_port]
+
+# Examples:
+./scripts/diagnose-connection.sh localhost 1540
+./scripts/diagnose-connection.sh server.example.com 1540
+```
+
+#### Retry Connection
+Attempt to connect with automatic retry and exponential backoff:
+```bash
+./scripts/retry-connection.sh [server_host] [server_port] [max_retries]
+
+# Examples:
+./scripts/retry-connection.sh localhost 1540 5
+./scripts/retry-connection.sh 192.168.1.100 1540 10
+```
+
+### Common Issues
+
+#### Issue: Connection unsuccessful / Безуспешно
+**Error:** "Попытка установить соединение была безуспешной"
+
+**Quick fix:**
+```bash
+# Run diagnostics
+./scripts/diagnose-connection.sh localhost 1540
+
+# Start server if not running
+./scripts/start.sh  # Docker
+sudo systemctl start srv1cv8-8.3@default  # Native
+```
+
+#### Issue: Server won't start
 ```bash
 # Check logs
 sudo journalctl -u srv1cv8-8.3@default -n 50
 
 # Check if ports are available
 sudo netstat -tlnp | grep 1540
+
+# Run health check
+./scripts/health-check.sh
 ```
 
-### Issue: Database connection failed
+#### Issue: Database connection failed
 ```bash
 # Verify PostgreSQL is running
 sudo systemctl status postgresql
 
 # Test connection
 psql -h localhost -U postgres -l
+
+# Validate network
+./scripts/validate-network.sh
 ```
 
-### Issue: Docker container exits immediately
+#### Issue: Docker container exits immediately
 ```bash
 # Check logs
 docker logs 1c-enterprise-server
 
 # Verify image built correctly
 docker images | grep 1c-enterprise
+
+# Run health check
+./scripts/health-check.sh
 ```
+
+### Comprehensive Troubleshooting Guide
+
+For detailed troubleshooting instructions, error explanations, and solutions, see:
+- **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** - Complete troubleshooting guide with:
+  - Detailed error explanations
+  - Step-by-step solutions
+  - Network diagnostics
+  - Performance optimization
+  - Docker-specific issues
+  - Security best practices
 
 ## Getting 1C:Enterprise Distribution
 

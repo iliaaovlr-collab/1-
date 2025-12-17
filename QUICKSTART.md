@@ -179,6 +179,40 @@ ps aux | grep ragent
 
 ## Troubleshooting
 
+### Quick Diagnostic Tools
+
+This setup includes powerful troubleshooting tools:
+
+```bash
+# Quick health check
+./scripts/health-check.sh
+
+# Network validation
+./scripts/validate-network.sh localhost 1540
+
+# Diagnose connection issues
+./scripts/diagnose-connection.sh localhost 1540
+
+# Retry connection with backoff
+./scripts/retry-connection.sh localhost 1540 5
+```
+
+### Connection errors / Безуспешно
+
+If you see "Попытка установить соединение была безуспешной":
+
+```bash
+# Run full diagnostics
+./scripts/diagnose-connection.sh localhost 1540
+
+# Check server status
+./scripts/health-check.sh
+
+# Start server if needed
+./scripts/start.sh  # Docker
+sudo systemctl start srv1cv8-8.3@default  # Native
+```
+
 ### Service won't start
 ```bash
 # Check logs
@@ -187,14 +221,17 @@ sudo journalctl -u srv1cv8-8.3@default -n 50
 # Check ports
 sudo netstat -tlnp | grep 1540
 
-# Verify installation
-dpkg -l | grep 1c-enterprise
+# Run health check
+./scripts/health-check.sh
 ```
 
 ### Can't connect to database
 ```bash
 # Test PostgreSQL
 psql -h localhost -U postgres -l
+
+# Validate network
+./scripts/validate-network.sh
 
 # Check firewall
 sudo ufw status
@@ -205,6 +242,9 @@ sudo ufw allow 1540/tcp
 ```bash
 # Check logs
 docker logs 1c-enterprise-server
+
+# Run health check
+./scripts/health-check.sh
 
 # Rebuild image
 docker-compose down
