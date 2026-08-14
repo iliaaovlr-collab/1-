@@ -9,7 +9,8 @@
   "terminals": [
     {
       "name": "dockerd",
-      "command": "sudo tail -n +1 -F /var/log/dockerd.log"
+      "description": "Ensures the Docker daemon is running (idempotent) and streams its log.",
+      "command": "bash .cursor/start.sh; exec sudo tail -n +1 -F /var/log/dockerd.log"
     }
   ],
   "ports": [
