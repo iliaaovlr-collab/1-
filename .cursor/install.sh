@@ -27,10 +27,12 @@ fi
 
 # 3. Pre-pull the images that can actually run here. Best-effort so the install
 #    (and environment builds) never fail on a transient registry/network issue.
-if docker info >/dev/null 2>&1; then
+#    Use sudo for the daemon calls: right after the daemon starts the ubuntu
+#    user's socket access can briefly lag, whereas root access is immediate.
+if sudo docker info >/dev/null 2>&1; then
     for image in postgres:14 httpd:2.4; do
         log "Pulling $image"
-        docker pull "$image" || log "WARNING: failed to pull $image (will retry at runtime)"
+        sudo docker pull "$image" || log "WARNING: failed to pull $image (will retry at runtime)"
     done
 else
     log "Docker daemon unavailable; skipping image pre-pull"
