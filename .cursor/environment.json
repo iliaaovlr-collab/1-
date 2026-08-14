@@ -1,0 +1,21 @@
+{
+  "name": "1C:Enterprise (Docker) dev environment",
+  "user": "ubuntu",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "install": "bash .cursor/install.sh",
+  "start": "bash .cursor/start.sh",
+  "terminals": [
+    {
+      "name": "dockerd",
+      "description": "Ensures the Docker daemon is running (idempotent) and streams its log.",
+      "command": "bash .cursor/start.sh; exec sudo tail -n +1 -F /var/log/dockerd.log"
+    }
+  ],
+  "ports": [
+    { "name": "web", "port": 80 },
+    { "name": "postgres", "port": 5432 },
+    { "name": "1c-server", "port": 1540 }
+  ]
+}
